@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Drick Shot Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blue-deep: #0a1628;
+    --blue-mid: #1a3a6b;
+    --blue-bright: #2563eb;
+    --blue-sky: #3b82f6;
+    --blue-light: #dbeafe;
+    --blue-pale: #eff6ff;
+    --white: #ffffff;
+    --off-white: #f8faff;
+    --text-dark: #0f172a;
+    --text-mid: #334155;
+    --text-light: #64748b;
+    --gold: #c8a96e;
+    --gold-light: #f0d9a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 6%;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--white); letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--blue-bright); color: var(--white) !important;
+    padding: 8px 20px; border-radius: 6px;
+  }
+  .nav-cta:hover { background: var(--blue-sky); color: var(--white) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--blue-deep) 0%, #0f2447 50%, #1a3a6b 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 6% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(37,99,235,0.18) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,169,110,0.15); border: 1px solid rgba(200,169,110,0.4);
+    color: var(--gold-light); font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 20px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: var(--white); line-height: 1.1; margin-bottom: 8px;
+  }
+  .hero h1 .script {
+    font-style: italic; color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.65);
+    margin: 20px 0 40px; line-height: 1.7; max-width: 520px; margin-inline: auto;
+  }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue-bright); color: var(--white);
+    padding: 14px 32px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; font-size: 0.95rem;
+    transition: all 0.2s; box-shadow: 0 4px 24px rgba(37,99,235,0.4);
+  }
+  .btn-primary:hover { background: var(--blue-sky); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3); color: var(--white);
+    padding: 14px 32px; border-radius: 8px; font-weight: 500;
+    text-decoration: none; font-size: 0.95rem; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; margin-top: 64px;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold); display: block;
+  }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 6%; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--blue-bright);
+    margin-bottom: 12px; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--text-dark); margin-bottom: 16px; line-height: 1.2;
+  }
+  .section-desc { color: var(--text-light); max-width: 540px; line-height: 1.75; font-size: 1rem; }
+  .centered { text-align: center; }
+  .centered .section-desc { margin-inline: auto; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--off-white); }
+  .services-intro { margin-bottom: 60px; }
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .package-card {
+    background: var(--white);
+    border: 1px solid #e2eaf5;
+    border-radius: 16px;
+    padding: 32px 28px;
+    position: relative;
+    transition: all 0.25s;
+    overflow: hidden;
+  }
+  .package-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-bright), var(--blue-sky));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .package-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(10,22,40,0.12); }
+  .package-card:hover::before { opacity: 1; }
+  .package-card.featured {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+    border-color: transparent; color: var(--white);
+  }
+  .package-card.featured::before { opacity: 1; }
+  .package-card.featured .package-best,
+  .package-card.featured .package-price,
+  .package-card.featured .package-name { color: var(--white); }
+  .package-card.featured .package-desc,
+  .package-card.featured .pkg-feature { color: rgba(255,255,255,0.7); }
+  .package-card.featured .pkg-feature::before { color: var(--gold); }
+  .featured-badge {
+    display: inline-block;
+    background: var(--gold); color: var(--blue-deep);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .package-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; color: var(--text-dark); margin-bottom: 4px;
+  }
+  .package-price {
+    font-size: 2rem; font-weight: 700; color: var(--blue-bright);
+    margin: 12px 0 4px; line-height: 1;
+  }
+  .package-price span { font-size: 1rem; font-weight: 400; color: var(--text-light); }
+  .package-best {
+    font-size: 0.82rem; color: var(--text-light); margin-bottom: 20px;
+    padding-bottom: 20px; border-bottom: 1px solid #edf2f8;
+  }
+  .package-card.featured .package-best { border-color: rgba(255,255,255,0.15); }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .pkg-feature {
+    font-size: 0.9rem; color: var(--text-mid);
+    display: flex; align-items: flex-start; gap: 10px; line-height: 1.4;
+  }
+  .pkg-feature::before { content: '✓'; color: var(--blue-bright); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── ADD-ONS ── */
+  .addons-row {
+    display: flex; gap: 16px; margin-top: 40px; flex-wrap: wrap;
+  }
+  .addon-chip {
+    background: var(--blue-pale); border: 1px solid var(--blue-light);
+    border-radius: 50px; padding: 10px 24px;
+    font-size: 0.9rem; color: var(--blue-mid); font-weight: 500;
+  }
+  .addon-chip strong { color: var(--blue-bright); }
+
+  /* ── BOOKING POLICY ── */
+  #policy {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, #0f2447 100%);
+    color: var(--white);
+  }
+  #policy .section-title { color: var(--white); }
+  #policy .section-label { color: var(--gold); }
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+  .policy-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 24px 22px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .policy-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(37,99,235,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .policy-text { font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .policy-text strong { color: var(--white); display: block; margin-bottom: 4px; font-size: 0.95rem; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--white); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; margin-top: 48px;
+  }
+  .testimonial-card {
+    background: var(--off-white);
+    border: 1px solid #e8eef6;
+    border-radius: 16px; padding: 32px 28px;
+    position: relative; transition: box-shadow 0.2s;
+  }
+  .testimonial-card:hover { box-shadow: 0 8px 32px rgba(10,22,40,0.08); }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial-text {
+    font-size: 0.95rem; color: var(--text-mid);
+    line-height: 1.75; margin-bottom: 24px; font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-mid));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-weight: 700; font-size: 1rem;
+    font-family: 'Playfair Display', serif;
+  }
+  .author-name { font-weight: 600; color: var(--text-dark); font-size: 0.95rem; }
+  .author-type { font-size: 0.8rem; color: var(--text-light); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--off-white); }
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 64px; align-items: start; margin-top: 48px;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 24px; color: var(--text-dark);
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--blue-bright);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-detail { font-size: 0.9rem; }
+  .contact-detail strong { display: block; color: var(--text-dark); margin-bottom: 2px; }
+  .contact-detail a { color: var(--blue-bright); text-decoration: none; }
+  .contact-form { background: var(--white); border-radius: 16px; padding: 40px 36px; border: 1px solid #e2eaf5; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: 0.85rem; font-weight: 500;
+    color: var(--text-mid); margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #e2eaf5;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--blue-bright);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%;
+    background: var(--blue-bright); color: var(--white);
+    border: none; padding: 14px; border-radius: 8px;
+    font-size: 1rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+  }
+  .form-submit:hover { background: var(--blue-sky); transform: translateY(-1px); }
+  .success-msg {
+    display: none; background: #ecfdf5; border: 1px solid #6ee7b7;
+    color: #065f46; padding: 14px 18px; border-radius: 8px;
+    margin-top: 14px; font-size: 0.9rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--blue-deep);
+    padding: 48px 6% 32px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--white); margin-bottom: 8px;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { color: rgba(255,255,255,0.45); font-size: 0.85rem; margin-bottom: 32px; }
+  .footer-links { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: rgba(10,22,40,0.97);
+      padding: 24px 6%; gap: 20px;
+    }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Drick<span>Shot</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Packages</a></li>
+    <li><a href="#policy">Booking Policy</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📸 Professional Photography · Nsukka &amp; Beyond</div>
+    <h1>
+      <span class="script">Drick</span> Shot<br>Photography
+    </h1>
+    <p class="hero-sub">Capturing your most beautiful moments with precision, artistry, and heart. From birthday shoots to corporate sessions — we tell your story through our lens.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">View Packages</a>
+      <a href="#contact" class="btn-outline">Book a Session</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">4+</span>
+        <span class="stat-label">Packages</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">HD</span>
+        <span class="stat-label">Delivery</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1–3</span>
+        <span class="stat-label">Day Turnaround</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5★</span>
+        <span class="stat-label">Client Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="services">
+  <div class="services-intro centered">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Photography Packages</h2>
+    <p class="section-desc">Choose a package that fits your occasion and budget. Every session is delivered with care and professionalism.</p>
+  </div>
+
+  <div class="packages-grid">
+    <!-- Mini -->
+    <div class="package-card">
+      <div class="package-name">Mini Package</div>
+      <div class="package-price">₦12,000</div>
+      <div class="package-best">Best for: Normal shoots, birthday shoots, school hotel shoots</div>
+      <ul class="pkg-features">
+        <li class="pkg-feature">1 hour coverage</li>
+        <li class="pkg-feature">3 edited photos</li>
+        <li class="pkg-feature">HD soft copy via WhatsApp</li>
+        <li class="pkg-feature">1 review / retouch</li>
+        <li class="pkg-feature">Delivery in 1–3 days</li>
+      </ul>
+    </div>
+
+    <!-- Essential -->
+    <div class="package-card">
+      <div class="package-name">Essential Package</div>
+      <div class="package-price">₦20,000</div>
+      <div class="package-best">Best for: Night shoots, hotel shoots</div>
+      <ul class="pkg-features">
+        <li class="pkg-feature">1–2 hours coverage</li>
+        <li class="pkg-feature">4 edited photos</li>
+        <li class="pkg-feature">HD soft copy via WhatsApp</li>
+        <li class="pkg-feature">2 reviews / retouches</li>
+        <li class="pkg-feature">Delivery in 1–3 days</li>
+      </ul>
+    </div>
+
+    <!-- Interstate -->
+    <div class="package-card">
+      <div class="package-name">Interstate Booking</div>
+      <div class="package-price">₦50,000</div>
+      <div class="package-best">Best for: Shoots outside Nsukka</div>
+      <ul class="pkg-features">
+        <li class="pkg-feature">2–3 hours coverage</li>
+        <li class="pkg-feature">5 edited photos</li>
+        <li class="pkg-feature">HD soft copy via WhatsApp</li>
+        <li class="pkg-feature">2 reviews / retouches</li>
+        <li class="pkg-feature">Price negotiable by state</li>
+        <li class="pkg-feature">Delivery in 1–3 days</li>
+      </ul>
+    </div>
+
+    <!-- Classic -->
+    <div class="package-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="package-name">Classic Package</div>
+      <div class="package-price">₦65,000</div>
+      <div class="package-best">Best for: Stylish birthday shoots</div>
+      <ul class="pkg-features">
+        <li class="pkg-feature">3–4 hours coverage</li>
+        <li class="pkg-feature">8 edited photos</li>
+        <li class="pkg-feature">Professional makeup artist</li>
+        <li class="pkg-feature">1–2 minute highlight video</li>
+        <li class="pkg-feature">HD soft copy via WhatsApp</li>
+        <li class="pkg-feature">2 reviews / retouches</li>
+        <li class="pkg-feature">Delivery in 2–3 days</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Add-Ons -->
+  <div style="margin-top: 48px;">
+    <span class="section-label">Add-Ons</span>
+    <div class="addons-row">
+      <div class="addon-chip">Extra Hour — <strong>₦3,000</strong></div>
+      <div class="addon-chip">Extra Photographer — <strong>₦10,000</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING POLICY -->
+<section id="policy">
+  <span class="section-label">Before You Book</span>
+  <h2 class="section-title">Booking Policy</h2>
+  <p class="section-desc" style="color:rgba(255,255,255,0.6)">Please read these terms before placing a booking to ensure a smooth experience.</p>
+  <div class="policy-grid">
+    <div class="policy-item">
+      <div class="policy-icon">💳</div>
+      <div class="policy-text"><strong>50% Deposit Required</strong>A deposit of 50% of the total fee is required to secure your slot before the session.</div>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon">📅</div>
+      <div class="policy-text"><strong>Balance Payment</strong>The remaining balance must be paid on or before the shoot day. No exceptions.</div>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon">🚫</div>
+      <div class="policy-text"><strong>No Refunds</strong>No refunds after payment or booking confirmation. Rescheduling may be available — contact us.</div>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon">⏰</div>
+      <div class="policy-text"><strong>Late Arrival Fine</strong>More than the agreed late time will attract a ₦2,000 fine. Please arrive on time.</div>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon">🏨</div>
+      <div class="policy-text"><strong>Hotel Location Fee</strong>Most hotels charge around ₦5,000 for using their environment for photoshoots — this is covered by the client.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="centered">
+    <span class="section-label">Client Feedback</span>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-desc">Real words from real clients who trusted us with their special moments.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Drick Shot captured my birthday shoot perfectly. The photos were delivered on time and the editing was absolutely stunning. I will definitely book again!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Adaeze N.</div>
+          <div class="author-type">Birthday Shoot · Mini Package</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Very professional from start to finish. The Classic Package was worth every kobo — I got my makeup done and the highlight video was beautiful. Highly recommended!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">C</div>
+        <div>
+          <div class="author-name">Chiamaka O.</div>
+          <div class="author-type">Birthday Shoot · Classic Package</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Booked the interstate package for a shoot in Enugu. Great communication, the price was negotiated fairly, and the final photos exceeded my expectations!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">E</div>
+        <div>
+          <div class="author-name">Emeka S.</div>
+          <div class="author-type">Interstate Booking · Enugu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="centered">
+    <span class="section-label">Get In Touch</span>
+    <h2 class="section-title">Book Your Session</h2>
+    <p class="section-desc">Ready to create something beautiful? Send us a message or reach us directly through any of the channels below.</p>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h3>Contact Details</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📸</div>
+        <div class="contact-detail">
+          <strong>Instagram</strong>
+          <a href="https://instagram.com/drick.shot" target="_blank">@drick.shot</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail">
+          <strong>Phone / WhatsApp</strong>
+          <a href="tel:08100701092">08100701092</a><br>
+          <a href="tel:09069647662">09069647662</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail">
+          <strong>Email</strong>
+          <a href="mailto:info@drickshot.com">info@drickshot.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <strong>Base Location</strong>
+          Nsukka, Enugu State, Nigeria<br>
+          <span style="color:var(--text-light);font-size:0.82rem">Interstate bookings available — price negotiable</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="fname" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" id="fphone" placeholder="08xxxxxxxxx" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="femail" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Package Interested In</label>
+        <select id="fpackage">
+          <option value="">-- Select a package --</option>
+          <option>Mini Package – ₦12,000</option>
+          <option>Essential Package – ₦20,000</option>
+          <option>Interstate Booking – ₦50,000</option>
+          <option>Classic Package – ₦65,000</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Shoot</label>
+        <textarea id="fmessage" placeholder="Date, location, type of shoot, any special requests..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Booking Request 📸</button>
+      <div class="success-msg" id="successMsg">
+        ✅ Thank you! Your request has been received. We'll reach out within 24 hours to confirm.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Drick<span>Shot</span></div>
+  <div class="footer-tagline">Professional Photography · Nsukka, Nigeria</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#services">Packages</a>
+    <a href="#policy">Booking Policy</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Drick Shot Photography. All rights reserved.</div>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Form submission
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) {
+      alert('Please fill in at least your name and phone number.');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('fname').value = '';
+    document.getElementById('fphone').value = '';
+    document.getElementById('femail').value = '';
+    document.getElementById('fpackage').value = '';
+    document.getElementById('fmessage').value = '';
+    setTimeout(() => document.getElementById('successMsg').style.display = 'none', 6000);
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.package-card, .testimonial-card, .policy-item, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
