@@ -328,6 +328,52 @@
     box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
   }
   .form-group textarea { resize: vertical; min-height: 120px; }
+
+  /* Payment Box */
+  .payment-box {
+    background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+    border: 1.5px solid var(--blue-light);
+    border-radius: 14px; padding: 24px 22px; margin-top: 24px;
+  }
+  .payment-box-title { font-weight: 700; font-size: 1rem; color: var(--blue-mid); margin-bottom: 4px; }
+  .payment-box-sub { font-size: 0.82rem; color: var(--text-light); margin-bottom: 16px; }
+  .payment-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid rgba(37,99,235,0.1);
+    font-size: 0.9rem;
+  }
+  .payment-row:last-of-type { border-bottom: none; }
+  .payment-row span { color: var(--text-light); }
+  .payment-row strong { color: var(--text-dark); font-weight: 600; letter-spacing: 0.3px; }
+  .copy-btn {
+    margin-top: 14px; width: 100%;
+    background: var(--blue-bright); color: var(--white);
+    border: none; padding: 10px; border-radius: 8px;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+  }
+  .copy-btn:hover { background: var(--blue-sky); }
+
+  /* Upload Box */
+  .upload-box {
+    border: 2px dashed var(--blue-light); border-radius: 10px;
+    padding: 28px 16px; text-align: center; cursor: pointer;
+    transition: all 0.2s; background: var(--blue-pale);
+  }
+  .upload-box:hover { border-color: var(--blue-bright); background: #dbeafe55; }
+  .upload-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .upload-text { font-weight: 600; font-size: 0.92rem; color: var(--blue-mid); }
+  .upload-hint { font-size: 0.78rem; color: var(--text-light); margin-top: 4px; }
+  .file-preview {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #ecfdf5; border: 1px solid #6ee7b7;
+    border-radius: 8px; padding: 10px 14px; margin-top: 10px;
+  }
+  #fileName { font-size: 0.85rem; color: #065f46; font-weight: 500; }
+  .remove-file {
+    background: none; border: none; color: #ef4444;
+    cursor: pointer; font-size: 1rem; font-weight: 700; line-height: 1;
+  }
   .form-submit {
     width: 100%;
     background: var(--blue-bright); color: var(--white);
@@ -619,6 +665,17 @@
           <span style="color:var(--text-light);font-size:0.82rem">Interstate bookings available — price negotiable</span>
         </div>
       </div>
+
+      <!-- PAYMENT DETAILS -->
+      <div class="payment-box">
+        <div class="payment-box-title">💳 Payment Details</div>
+        <p class="payment-box-sub">Pay your 50% deposit to secure your slot</p>
+        <div class="payment-row"><span>Bank</span><strong>OPay</strong></div>
+        <div class="payment-row"><span>Account Number</span><strong>9069647662</strong></div>
+        <div class="payment-row"><span>Account Name</span><strong>Eze Goodluck</strong></div>
+        <button class="copy-btn" onclick="copyAccount()">📋 Copy Account Number</button>
+        <div id="copyConfirm" style="display:none;font-size:0.8rem;color:#16a34a;margin-top:8px;">✅ Copied to clipboard!</div>
+      </div>
     </div>
 
     <div class="contact-form">
@@ -651,6 +708,19 @@
         <label>Tell Us About Your Shoot</label>
         <textarea id="fmessage" placeholder="Date, location, type of shoot, any special requests..."></textarea>
       </div>
+      <div class="form-group">
+        <label>Upload Payment Receipt</label>
+        <div class="upload-box" id="uploadBox" onclick="document.getElementById('freceipt').click()">
+          <div class="upload-icon">📎</div>
+          <div class="upload-text">Click to upload your receipt</div>
+          <div class="upload-hint">JPG, PNG or PDF · Max 5MB</div>
+          <input type="file" id="freceipt" accept="image/*,.pdf" style="display:none" onchange="handleFile(this)"/>
+        </div>
+        <div id="filePreview" style="display:none;" class="file-preview">
+          <span id="fileName"></span>
+          <button onclick="clearFile()" class="remove-file">✕</button>
+        </div>
+      </div>
       <button class="form-submit" id="submitBtn" onclick="submitForm()">Send Booking Request 📸</button>
       <div class="success-msg" id="successMsg">
         ✅ Thank you! Your request has been received. We'll reach out within 24 hours to confirm.
@@ -680,6 +750,39 @@
   hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
+  // Copy account number
+  function copyAccount() {
+    navigator.clipboard.writeText('9069647662').then(() => {
+      const el = document.getElementById('copyConfirm');
+      el.style.display = 'block';
+      setTimeout(() => el.style.display = 'none', 3000);
+    });
+  }
+
+  // File upload handling
+  let receiptBase64 = '';
+  let receiptName = '';
+
+  function handleFile(input) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { alert('File too large. Please upload a file under 5MB.'); return; }
+    receiptName = file.name;
+    document.getElementById('fileName').textContent = '📄 ' + file.name;
+    document.getElementById('filePreview').style.display = 'flex';
+    document.getElementById('uploadBox').style.display = 'none';
+    const reader = new FileReader();
+    reader.onload = e => { receiptBase64 = e.target.result; };
+    reader.readAsDataURL(file);
+  }
+
+  function clearFile() {
+    receiptBase64 = ''; receiptName = '';
+    document.getElementById('freceipt').value = '';
+    document.getElementById('filePreview').style.display = 'none';
+    document.getElementById('uploadBox').style.display = 'block';
+  }
+
   // Form submission via Formspree
   async function submitForm() {
     const name = document.getElementById('fname').value.trim();
@@ -701,7 +804,7 @@
       const res = await fetch('https://formspree.io/f/mykovlkw', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name, phone, email, package: pkg, message })
+        body: JSON.stringify({ name, phone, email, package: pkg, message, receipt_filename: receiptName || 'No receipt uploaded', receipt_note: receiptBase64 ? 'Receipt attached — customer uploaded a file. Please request via WhatsApp if needed.' : 'No receipt uploaded yet.' })
       });
 
       if (res.ok) {
